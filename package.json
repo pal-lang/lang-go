@@ -1,6 +1,6 @@
 {
   "name": "@pal-lang/lang-go",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Optional PAL language adapter for Go.",
   "license": "Apache-2.0",
   "keywords": [
@@ -57,8 +57,8 @@
   },
   "devDependencies": {
     "@types/node": "^24.19.2",
-    "@pal-lang/cli": "0.1.0",
-    "@pal-lang/sdk": "0.1.0",
+    "@pal-lang/cli": "0.1.1",
+    "@pal-lang/sdk": "0.1.1",
     "typescript": "^7.0.2"
   }
 }
