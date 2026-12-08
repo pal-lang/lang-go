@@ -1,0 +1,64 @@
+{
+  "name": "@pal-lang/lang-go",
+  "version": "0.1.0",
+  "description": "Optional PAL language adapter for Go.",
+  "license": "Apache-2.0",
+  "keywords": [
+    "pal",
+    "pal-lang",
+    "pal-plugin"
+  ],
+  "homepage": "https://getpal.dev",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/pal-lang/lang-go.git"
+  },
+  "bugs": "https://github.com/pal-lang/lang-go/issues",
+  "publishConfig": {
+    "access": "public"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/src/index.d.ts",
+      "default": "./dist/src/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist/src",
+    "grammar",
+    "queries",
+    "docs",
+    "conformance",
+    "README.md"
+  ],
+  "pal": {
+    "plugin": 1,
+    "kind": "lang",
+    "id": "go",
+    "contract": 2,
+    "languages": [
+      "go"
+    ],
+    "ignoredDirectories": [
+      "vendor"
+    ],
+    "grammar": "tree-sitter-go@0.25.0"
+  },
+  "scripts": {
+    "build": "node scripts/grammar.mjs && tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "npm run build && node --test \"dist/test/**/*.test.js\"",
+    "kit": "npm run build && node --test \"dist/kit/**/*.test.js\""
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.2",
+    "@pal-lang/cli": "0.1.0",
+    "@pal-lang/sdk": "0.1.0",
+    "typescript": "^7.0.2"
+  }
+}
